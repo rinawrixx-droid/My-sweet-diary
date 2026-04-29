@@ -1,0 +1,8 @@
+{
+  "name": "My Sweet Diary",
+  "short_name": "Diary",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}

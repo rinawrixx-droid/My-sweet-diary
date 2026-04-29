@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sweet Diary 🎀</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="splash-screen">
+        <div class="splash-sparkles">
+            <span>✨</span><span>💖</span><span>🌸</span><span>⭐</span>
+        </div>
+        <div class="diary-container">
+            <div class="diary-icon">📕✨</div>
+        </div>
+        <h1 class="fade-in-text">Твоё время сиять,<br>дорогая! 💖</h1>
+        <p class="splash-thought" id="splash-thought"></p>
+        <button onclick="enterApp()" class="btn-enter">Открыть дневник</button>
+    </div>
+
+    <main id="main-app" class="hidden">
+        <section class="top-panel">
+            <!-- ✨ СЦЕНА КОМНАТА (ГЛАВНЫЙ КОНТЕЙНЕР) ✨ -->
+            <div class="room-scene">
+                <!-- Layer 1: ФОН - Стена, окно, свет -->
+                <div class="scene-layer-back">
+                        <div class="wall"></div>
+                        <div class="window-light"></div>
+                        <div class="wall-decoration star-deco" style="top: 15%; left: 15%;">⭐</div>
+                        <div class="wall-decoration flower-deco" style="top: 25%; right: 18%;">🌸</div>
+                    </div>
+
+                    <!-- Layer 2: Мебель и декор -->
+                    <div class="scene-layer-middle">
+                        <!-- Кровать -->
+                        <div class="bed">
+                            <div class="bed-head"></div>
+                            <div class="bed-mattress"></div>
+                            <div class="bed-pillow pillow-left"></div>
+                            <div class="bed-pillow pillow-right"></div>
+                            <div class="bed-blanket"></div>
+                        </div>
+                        
+                        <!-- Тумба с лампой -->
+                        <div class="nightstand">
+                            <div class="lamp">
+                                <div class="lamp-head"></div>
+                                <div class="lamp-light"></div>
+                            </div>
+                        </div>
+
+                        <!-- Маленькие растения -->
+                        <div class="plants-container">
+                            <div class="plant plant-1">🌱</div>
+                            <div class="plant plant-2">🌿</div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 3: КРОЛИК (ГЛАВНЫЙ ПЕРСОНАЖ) -->
+                    <div class="scene-layer-front">
+                        <svg class="helper-avatar" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" onclick="petRabbit()" id="rabbit-avatar">
+                            <!-- Тень под кроликом -->
+                            <ellipse cx="100" cy="290" rx="55" ry="12" fill="rgba(0,0,0,0.1)"/>
+                            
+                            <!-- ХВОСТ (на спине) -->
+                            <g class="tail-group">
+                                <circle cx="50" cy="220" r="25" fill="#f5deb3" stroke="#e6c99f" stroke-width="2"/>
+                                <circle cx="48" cy="208" r="8" fill="#ffe4e1" opacity="0.6"/>
+                                <circle cx="45" cy="232" r="7" fill="#ffe4e1" opacity="0.6"/>
+                                <circle cx="38" cy="220" r="6" fill="#ffd4e5" opacity="0.5"/>
+                            </g>
+
+                            <!-- ТЕЛО -->
+                            <g class="body-group">
+                                <defs>
+                                    <radialGradient id="bodyGradient" cx="40%" cy="40%">
+                                        <stop offset="0%" style="stop-color:#fff9f0;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#f5deb3;stop-opacity:1" />
+                                    </radialGradient>
+                                </defs>
+                                <ellipse cx="100" cy="180" rx="52" ry="75" fill="url(#bodyGradient)" stroke="#e6c99f" stroke-width="2"/>
+                                <ellipse cx="100" cy="188" rx="45" ry="55" fill="#ffe4e1" opacity="0.4"/>
+                                
+                                <!-- Живот -->
+                                <ellipse cx="100" cy="190" rx="38" ry="48" fill="#fff5f0" opacity="0.7"/>
+                            </g>
+
+                            <!-- ГОЛОВА (большая) -->
+                            <g class="head-group">
+                                <defs>
+                                    <radialGradient id="headGradient" cx="35%" cy="35%">
+                                        <stop offset="0%" style="stop-color:#fff9f0;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#f5deb3;stop-opacity:1" />
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="100" cy="75" r="48" fill="url(#headGradient)" stroke="#e6c99f" stroke-width="2.5"/>
+                                <circle cx="100" cy="82" r="42" fill="#ffe4e1" opacity="0.5"/>
+                            </g>
+
+                            <!-- УШИ (подвижные!) -->
+                            <g class="ears-group">
+                                <!-- Левое ухо -->
+                                <g class="ear-left" transform="origin 70px 30px">
+                                    <ellipse cx="70" cy="20" rx="16" ry="52" fill="#f5deb3" stroke="#e6c99f" stroke-width="2" rx="16" ry="52"/>
+                                    <ellipse cx="70" cy="25" rx="9" ry="38" fill="#ffb6d9"/>
+                                    <ellipse cx="70" cy="18" rx="5" ry="12" fill="#ffd4e5" opacity="0.8"/>
+                                </g>
+                                
+                                <!-- Правое ухо -->
+                                <g class="ear-right" transform="origin 130px 30px">
+                                    <ellipse cx="130" cy="20" rx="16" ry="52" fill="#f5deb3" stroke="#e6c99f" stroke-width="2"/>
+                                    <ellipse cx="130" cy="25" rx="9" ry="38" fill="#ffb6d9"/>
+                                    <ellipse cx="130" cy="18" rx="5" ry="12" fill="#ffd4e5" opacity="0.8"/>
+                                </g>
+                            </g>
+
+                            <!-- ЛИЦО -->
+                            <!-- Большие глаза с жизнью -->
+                            <g class="eyes-group">
+                                <!-- Белки глаз (большие!) -->
+                                <circle cx="82" cy="68" r="8" fill="#fff" stroke="#f0f0f0" stroke-width="1"/>
+                                <circle cx="118" cy="68" r="8" fill="#fff" stroke="#f0f0f0" stroke-width="1"/>
+                                
+                                <!-- Зрачки -->
+                                <circle cx="82" cy="70" r="5" fill="#2c1810" class="pupil-left"/>
+                                <circle cx="118" cy="70" r="5" fill="#2c1810" class="pupil-right"/>
+                                
+                                <!-- Блики (жизнь в глазах!) -->
+                                <circle cx="84" cy="66" r="2.5" fill="#fff" class="eye-shine-left"/>
+                                <circle cx="120" cy="66" r="2.5" fill="#fff" class="eye-shine-right"/>
+                                
+                                <!-- Второй блик для глубины -->
+                                <circle cx="80" cy="72" r="1.5" fill="#e0e0e0" opacity="0.6"/>
+                                <circle cx="116" cy="72" r="1.5" fill="#e0e0e0" opacity="0.6"/>
+                            </g>
+
+                            <!-- Веки (для моргания) -->
+                            <g class="eyelids-group">
+                                <ellipse cx="82" cy="60" rx="9" ry="4" fill="rgba(0,0,0,0)" class="eyelid-top-left"/>
+                                <ellipse cx="118" cy="60" rx="9" ry="4" fill="rgba(0,0,0,0)" class="eyelid-top-right"/>
+                            </g>
+
+                            <!-- НОС -->
+                            <g class="nose-group">
+                                <ellipse cx="100" cy="82" rx="6.5" ry="8" fill="#ff9aaf" stroke="#ff7fa8" stroke-width="1"/>
+                                <ellipse cx="100" cy="81" rx="4" ry="3" fill="#ffc5d0" opacity="0.7"/>
+                            </g>
+
+                            <!-- РОТ (улыбка) -->
+                            <g class="mouth-group">
+                                <path d="M 100 82 Q 95 94 90 91" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                <path d="M 100 82 Q 105 94 110 91" stroke="#2c1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                                
+                                <!-- Язычок -->
+                                <ellipse cx="100" cy="98" rx="3.5" ry="5" fill="#ffb6d9"/>
+                            </g>
+
+                            <!-- ЩЁКИ (румяные!) -->
+                            <g class="cheeks-group">
+                                <circle cx="60" cy="78" r="11" fill="#ffb6d9" opacity="0.65" class="cheek-left"/>
+                                <circle cx="140" cy="78" r="11" fill="#ffb6d9" opacity="0.65" class="cheek-right"/>
+                                <circle cx="58" cy="76" r="5" fill="#ffd4e5" opacity="0.4"/>
+                                <circle cx="142" cy="76" r="5" fill="#ffd4e5" opacity="0.4"/>
+                            </g>
+
+                            <!-- ЛАПЫ (передние) -->
+                            <g class="paws-front-group">
+                                <!-- Левая лапа -->
+                                <ellipse cx="75" cy="245" rx="14" ry="36" fill="#f5deb3" stroke="#e6c99f" stroke-width="2" class="paw-left-limb"/>
+                                <circle cx="75" cy="282" r="12" fill="#e6c99f" stroke="#d4b89a" stroke-width="1.5" class="paw-left-pad"/>
+                                <circle cx="68" cy="284" r="2" fill="#d4b89a"/>
+                                <circle cx="75" cy="288" r="2" fill="#d4b89a"/>
+                                <circle cx="82" cy="284" r="2" fill="#d4b89a"/>
+                                
+                                <!-- Правая лапа -->
+                                <ellipse cx="125" cy="245" rx="14" ry="36" fill="#f5deb3" stroke="#e6c99f" stroke-width="2" class="paw-right-limb"/>
+                                <circle cx="125" cy="282" r="12" fill="#e6c99f" stroke="#d4b89a" stroke-width="1.5" class="paw-right-pad"/>
+                                <circle cx="118" cy="284" r="2" fill="#d4b89a"/>
+                                <circle cx="125" cy="288" r="2" fill="#d4b89a"/>
+                                <circle cx="132" cy="284" r="2" fill="#d4b89a"/>
+                            </g>
+
+                            <!-- СОСТОЯНИЕ (для реакций) -->
+                            <text class="mood-text-display" x="100" y="320" text-anchor="middle" font-size="14" fill="#ff9aaf" opacity="0">💖</text>
+                        </svg>
+
+                        <!-- Речевой пузырь кролика -->
+                        <div class="rabbit-speech" id="rabbit-speech">
+                            <div class="speech-arrow"></div>
+                            <div class="speech-text" id="speech-text">Ты пришла! 💖</div>
+                        </div>
+                    </div>
+                </div>
+
+            <!-- Оверлей СО СЦЕНЫ (кнопки и информация) -->
+            <div class="scene-controls">
+                <!-- Левая часть: Настроение -->
+                <div class="control-left">
+                    <div class="mood-box-inline">
+                        <div class="mood-heading">💖 Как дела?</div>
+                        <div class="mood-options-vertical">
+                            <button class="mood-btn-small" data-mood="happy" onclick="setMood('happy')">😊</button>
+                            <button class="mood-btn-small" data-mood="normal" onclick="setMood('normal')">😐</button>
+                            <button class="mood-btn-small" data-mood="sad" onclick="setMood('sad')">😔</button>
+                            <button class="mood-btn-small" data-mood="angry" onclick="setMood('angry')">😡</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая часть: Помощник и награды -->
+                <div class="control-right">
+                    <div class="helper-content-inline">
+                        <div class="helper-title-small">Помощник</div>
+                        <div class="helper-message" id="helper-message">Я здесь для тебя ✨</div>
+                    </div>
+
+                    <div class="reward-box-inline">
+                        <div class="reward-item-small">💗 <span id="heart-count">0</span></div>
+                        <div class="reward-item-small">⭐ <span id="star-count">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <nav class="tabs">
+            <button onclick="showPage('goals', event)" class="tab-btn active">Твои маленькие победы ✨</button>
+            <button onclick="showPage('entries', event)" class="tab-btn">Мои тёплые мысли 💖</button>
+            <button onclick="showPage('memories', event)" class="tab-btn">Теплые воспоминания 💭</button>
+            <div id="secret-tab-container"></div>
+        </nav>
+
+        <div id="page-goals" class="page active">
+            <header>
+                <h2>Планы на сегодня 🌸</h2>
+                <div class="add-goal-box">
+                    <input type="text" id="goal-input" placeholder="Напиши свою мечту...">
+                    <button onclick="addNewGoal()" class="btn-add">✨ Добавить</button>
+                </div>
+            </header>
+
+            <section class="goal-grid compact" id="goal-list"></section>
+        </div>
+
+        <div id="page-entries" class="page">
+            <header>
+                <h2>Мои тёплые мысли 💖</h2>
+                <div class="add-entry-box">
+                    <textarea id="entry-text" placeholder="Расскажи о своём дне..."></textarea>
+                    <button onclick="addNewEntry()" class="btn-add">✨ Записать</button>
+                </div>
+            </header>
+
+            <section class="entry-list" id="entry-list"></section>
+        </div>
+
+        <div id="page-memories" class="page">
+            <header>
+                <h2>Теплые воспоминания ✨</h2>
+            </header>
+
+            <section class="memory-list" id="memory-list"></section>
+        </div>
+
+        <div id="page-secret" class="page">
+            <header>
+                <h2>Секреты 🔒</h2>
+            </header>
+            <section class="secret-content">
+                <p>Ты заслуживаешь уютного уголка для себя. Здесь можно хранить свои маленькие тайны и вдохновляющие мысли.</p>
+                <ul>
+                    <li>Смотри на себя с добротой.</li>
+                    <li>Пусть сегодня будет день нежных шагов.</li>
+                    <li>Ты уже сделала очень много, просто потому что двигаешься вперёд.</li>
+                </ul>
+            </section>
+        </div>
+
+        <nav class="side-menu">
+            <h3>Искренние ритуалы ✨</h3>
+            <div class="offer-item" onclick="startRitual('coffee')">☕ Кофе-брейк</div>
+            <div class="offer-item" onclick="startRitual('water')">🌱 Полив цветов</div>
+            <div class="offer-item" onclick="startRitual('stretch')">🧘 Разминка</div>
+
+            <div class="settings-card">
+                <div class="section-title">Твое пространство</div>
+                <label>Тема</label>
+                <select id="theme-select" onchange="changeTheme(this.value)">
+                    <option value="pink">Розовая</option>
+                    <option value="lavender">Лавандовая</option>
+                    <option value="night">Ночная</option>
+                </select>
+                <label>Шрифт</label>
+                <select id="font-select" onchange="changeFont(this.value)">
+                    <option value="default">Мягкий</option>
+                    <option value="cute">Кавай</option>
+                    <option value="elegant">Элегантный</option>
+                </select>
+                <button class="btn-support" onclick="showSupportOverlay()">💔 Мне плохо</button>
+                <button class="btn-letter" onclick="openLetterForm()">💌 Письмо себе</button>
+            </div>
+        </nav>
+    </main>
+
+    <div id="support-overlay" class="overlay hidden">
+        <div class="overlay-card">
+            <h3>Я рядом с тобой</h3>
+            <p>Напиши все, что чувствуешь. Здесь тебе тихо и уютно.</p>
+            <textarea id="support-text" placeholder="Ты можешь рассказать мне всё..."></textarea>
+            <button onclick="submitSupportNote()" class="btn-add">Отправить</button>
+            <button onclick="closeSupportOverlay()" class="btn-close">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="letter-overlay" class="overlay hidden">
+        <div class="overlay-card">
+            <h3>Письмо себе в будущее</h3>
+            <textarea id="future-letter-text" placeholder="Что бы ты хотела сказать себе позже?"></textarea>
+            <label>Открыть через</label>
+            <select id="future-letter-delay">
+                <option value="7">7 дней</option>
+                <option value="30">1 месяц</option>
+                <option value="365">1 год</option>
+            </select>
+            <button onclick="saveFutureLetter()" class="btn-add">Сохранить письмо</button>
+            <button onclick="closeLetterForm()" class="btn-close">Закрыть</button>
+        </div>
+    </div>
+
+    <div id="ritual-overlay" class="overlay hidden">
+        <div class="overlay-card" id="ritual-card"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</body>
+</html>
